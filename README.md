@@ -1,4 +1,4 @@
-\# VSCode
+# VSCode
 
 .vscode/
 
@@ -6,7 +6,7 @@
 
 
 
-\# Arduino / ESP8266 build artefacts
+# Arduino / ESP8266 build artefacts
 
 build/
 
@@ -30,7 +30,7 @@ build/
 
 
 
-\# PlatformIO
+# PlatformIO
 
 .pioenvs/
 
@@ -38,7 +38,7 @@ libdeps/
 
 
 
-\# SPIFFS / LittleFS images
+# SPIFFS / LittleFS images
 
 \*.spiffs
 
@@ -46,7 +46,7 @@ libdeps/
 
 
 
-\# 跨平台临时文件
+# 跨平台临时文件
 
 .DS\_Store
 
@@ -54,7 +54,7 @@ Thumbs.db
 
 
 
-\# WiFi 密钥等敏感配置
+# WiFi 密钥等敏感配置
 
 /ssid.json
 
@@ -66,7 +66,7 @@ Thumbs.db
 
 
 
-\# ESP8266 四足机器人
+# ESP8266 四足机器人
 
 
 
@@ -74,7 +74,7 @@ Thumbs.db
 
 
 
-\## 特性
+## 特性
 
 
 
@@ -92,7 +92,7 @@ Thumbs.db
 
 
 
-\## 文件结构
+## 文件结构
 
 
 
@@ -104,7 +104,7 @@ Thumbs.db
 
 
 
-\## 本地编译
+## 本地编译
 
 
 
