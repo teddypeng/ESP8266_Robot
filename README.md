@@ -116,6 +116,3 @@ Thumbs.db
 
 &nbsp;  pio run -e esp12e -t upload
 
-# ESP8266_Robot
-# ESP8266_Robot
-# ESP8266_Robot
