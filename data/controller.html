@@ -1,0 +1,195 @@
+<!DOCTYPE>
+<html lang=zh>
+<head>
+
+</head>
+    <meta charset="UTF-8">
+    (meta name="viewport" contant="width=device-width,initial-scale=1.0")
+    <title>Haoran-Robot</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .container{
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+        button{
+            display:inline-block;
+            height: auto;
+            width: auto;
+            border-radius: 20px;
+            padding: 10px 20px;
+            background-color:rgb(119, 39, 172);
+            color: aliceblue;
+            text-align: center;
+            text-decoration: none;
+            line-height: 2;
+            border:none; 
+            box-shadow: 2px 2px 5px rgb(19, 0, 0);
+            transition: all 0.3s ease-in-out; 
+            margin-top: 5px;
+     
+
+        }
+        button:hover{
+            background-color: rgba(8, 17, 104, 0.685);
+            transform: translateY(2px);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.671);
+
+          
+        }
+        .button-grid1{
+            display:grid;
+            background-color: rgba(137, 43, 226, 0.021);
+            border-radius: 20px;
+            grid-template-columns: repeat(1,2fr);
+            justify-content: center; 
+            align-content: center;
+            text-align: center;
+            margin: auto;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .button-grid2{
+            display:grid;
+            background-color: rgba(137, 43, 226, 0.021);
+            border-radius: 20px;
+            grid-template-columns: repeat(2,2fr);
+            justify-content: center; 
+            align-content: center;
+            text-align: center;
+            margin: 10px;
+            gap: 10px;
+        }   
+        .button-grid3{
+            display:grid;
+            background-color: rgba(137, 43, 226, 0.021);
+            border-radius: 20px;
+            grid-template-columns: repeat(3,1fr);
+            justify-content: center; 
+            align-content: center;
+            text-align: center;
+            margin: 20px;
+            gap: 20px;
+        }
+        .button-grid4{
+            display:grid;
+            background-color: rgba(137, 43, 226, 0.021);
+            border-radius: 20px;
+            grid-template-columns: repeat(4,1fr);
+            justify-content: center; 
+            align-content: center;
+            text-align: center;
+            margin: 0;
+            gap: 20;
+        }      
+    </style>
+    <script>
+        function sendCommand(action){
+            fetch('./${action}')
+            .then(response=>response.text)
+            .catch(()=>alert('Send command fail'));
+        }
+        function refreshState(url,displayElementID){
+            fetch(url)
+            .then(response=>response.text())
+            .then(data=>{
+                document.getElementById(displayElementID).innerText=data;
+            });
+        }
+        function setRefreshInterval(url,displayElementID){
+            setInterval(()=>refreshState(url,displayElementID),1000);
+        }
+        const states = [
+            {
+                url:'batteryVoltage',
+                displayID:'batteryVoltageDisplay'
+            },
+            {
+                url:'batteryPercentage',
+                displayID:'batteryPercentageDisplay'
+            }
+
+        ]
+    states.forEach(state=>setRefreshInterval(state.url, state.displayID));
+    
+    </script>
+<body>
+
+<!--功能控制-->
+<div class="container">
+<h1>Controller</h1>    
+<div class="button-grid2">
+    <button style="margin-right: 20px;">
+    <p>Voltage: <span id="batteryVoltageDisplay">0</p>
+    </button>
+
+    <button style="margin-left: 20px;">
+    <p>Battery: <span id="batteryPercentageDisplay">0</p>
+    </button>
+</div>
+
+<div class="button-grid1" style="background-color: rgb(190, 197, 128);">
+<h3>Motion Controller<h3>
+    
+<div class="button-grid1"  justify-content: center;>
+    <button onclick="sendCommand('forward')" style="margin-right:200px; margin-left:200px; block-size: 50px; margin-top: auto;">Forward</button>   
+</div> 
+
+
+<div class="button-grid2" style="justify-content: center;" >
+    <button onclick="sendCommand('left')" style="margin-right:70px; margin-left:70px; block-size: 50px;"">Left</button>    
+    <button onclick="sendCommand('right')" style="margin-right:70px; margin-left:70px; block-size: 50px;">Right</button> 
+</div> 
+
+<div class="button-grid1"  justify-content: center;>
+    <button onclick="sendCommand('backward')" style="margin-right:200px; margin-left:200px; block-size: 50px;"">Backward</button>   
+</div> 
+
+<div class="button-grid3">
+    <button onclick="sendCommand('topLeftHand')" ">Raise left Hand</button>
+    <button onclick="sendCommand('topRightHand')" ">Raise Right Hand</button>
+    <button onclick="sendCommand('sitDown')" ">Sit Down</button>
+    <button onclick="sendCommand('lie')" ">Lie Down</button>
+    <button onclick="sendCommand('free')" ">Free Mode Open</button>
+    <button onclick="sendCommand('offFree')" ">Free Mode Close</button>
+</div>
+<div class="button-grid1"  justify-content: center;>
+    <button onclick="sendCommand('backward')" style="margin-right:200px; margin-left:200px; block-size: 50px;"">Recycle</button>   
+</div> 
+</div> 
+
+<!--Emogi显示-->
+<div class="button-grid1" style="background-color: rgb(190, 197, 128);">
+<h3>Emogi Controller<h3>
+
+<div class="button-grid2" style="margin-top: auto;">
+    <button onclick="sendCommand('hiState')" ">Happy</button>
+    <button onclick="sendCommand('angryState')" ">Angry</button>
+    <button onclick="sendCommand('sickState')" ">Sad</button>
+    <button onclick="sendCommand('doWhatState')" ">Curies</button>
+    <button onclick="sendCommand('loveState')" ">Like</button>
+    <button onclick="sendCommand('errorState')" ">Wrong</button>
+    <button onclick="sendCommand('wanderState')" ">Wander</button>
+    <button onclick="sendCommand('edaState')" ">EDA</button>
+</div>
+
+
+</div> 
+<!--天气时间显示-->
+<div class="button-grid1" style="background-color: rgb(190, 197, 128);">
+<h3>Online Function<h3>
+<div class="button-grid2" style="margin-top: auto;">
+    <button onclick="sendCommand('weather')" ">Weather</button>
+    <button onclick="sendCommand('time')" ">Time</button>
+</div>
+
+
+</div> 
+</body>
+</html>

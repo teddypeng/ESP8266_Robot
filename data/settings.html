@@ -1,0 +1,74 @@
+<!DOCTYPE>
+<html lang=zh>
+<head>
+
+</head>
+    <meta charset="UTF-8">
+    (meta name="viewport" contant="width=device-width,initial-scale=1.0")
+    <title>Haoran-Robot</title>
+    <style>
+    .container{
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+        text-align: center;
+    }
+    body{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    .search-box{
+        margin-top: 10px;
+        display: inline-block;
+        height: 30px;
+        width: 300px;
+        padding: 5px 10px;
+        background-color: aquamarine;
+        border: 10x solid #ccc;
+        border-radius: 5px;
+        text-align: center;
+
+    }
+    .button{
+            display: inline-block;
+            height: 50px;
+            width: 320px;
+            margin-top: 20px;
+            padding: 10px 20ox;
+            background-color: rgb(111, 80, 219);
+            color: rgb(243, 243, 248);
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            line-height: 2;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgb(19, 0, 0);
+            transition: all 0.3s ease;
+            
+        }
+        .button:hover{
+            background-color: rgba(8, 21, 136, 0.295);
+            transform: translateY(2px);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);          
+        }
+    </style>
+
+<body>
+<form action="/connect" method="POST">
+<div class="container">
+<h1>Configuration</h1>
+<input type="text" name="ssid" placeholder="Input WIFI Name" class="search-box">
+<input type="text" name="password" placeholder="Input WIFI Password" class="search-box">
+<input type="text" name="api" placeholder="Input Weather API" class="search-box">
+<input type="text" name="city" placeholder="Input City Name no Capital" class="search-box">
+<input type="submit" class="button" value="Save">
+
+
+
+
+
+</div>
+</form>
+</body>
+</html>
